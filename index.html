@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunter Hilo Hundeline - Jekas Hund og Kat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Grundlæggende typografi der matcher Jekas Hund og Kat */
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #111111;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Jekas dropdown-styling (matcher skærmbilledet 1-til-1) */
+    .jekas-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      color: #666666;
+      font-size: 13px;
+      padding: 11px 38px 11px 14px;
+      width: 100%;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23444444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .jekas-select.has-value {
+      color: #111111;
+    }
+
+    .jekas-select:focus {
+      outline: none;
+      border-color: #228b54;
+      box-shadow: 0 0 0 2px rgba(34, 139, 84, 0.12);
+    }
+
+    /* Antal-input uden standard pile */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+
+    /* Drag-and-drop markering */
+    .drop-active {
+      outline: 2px dashed #228b54 !important;
+      outline-offset: -4px;
+      background-color: #f2fbf6 !important;
+    }
+
+    /* Farve-swatch overgang */
+    .bundle-swatch {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .bundle-swatch:hover {
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#111111] overflow-x-hidden">
+
+  <!-- =========================================================
+       1. SORT TOPBAR (1-til-1 fra skærmbilledet)
+       ========================================================= -->
+  <div class="bg-black text-white text-[11px] font-semibold tracking-tight">
+    <div class="max-w-[1220px] mx-auto px-4 py-2 flex flex-wrap items-center justify-center lg:justify-between gap-x-6 gap-y-1.5">
+      <!-- 1-3 dages levering -->
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
+        <span>1-3 dages levering</span>
+      </div>
+
+      <!-- Fri fragt over 499 -->
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>Fri fragt til pakkeshop v. køb over 499,-</span>
+      </div>
+
+      <!-- Fragt fra 39 -->
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>Fragt fra 39,-</span>
+      </div>
+
+      <!-- Kompetent rådgivning -->
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="5"></circle>
+          <path d="M20 21a8 8 0 0 0-16 0"></path>
+        </svg>
+        <span>Kompetent rådgivning +45 31 15 54 23</span>
+      </div>
+
+      <!-- Gratis afhentning i butik -->
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Gratis afhentning i butik</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. HVID HEADER (Logo, Søgefelt, Trustpilot, Log ind, Kurv)
+       ========================================================= -->
+  <header class="bg-white border-b border-gray-100">
+    <div class="max-w-[1220px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- Jekas Hund og Kat Logo (officielt logo med SVG-fallback) -->
+      <a href="#top" class="shrink-0 flex items-center" aria-label="Jekas Hund og Kat forside">
+        <img
+          src="https://s3-eu-west-1.amazonaws.com/tpd/logos/5f3bb32488d2150001750d29/0x0.png"
+          alt="Jekas Hund og Kat"
+          class="h-[54px] w-auto object-contain select-none"
+          onerror="this.classList.add('hidden'); document.getElementById('jekas-logo-fallback')?.classList.remove('hidden');"
+        />
+        <svg id="jekas-logo-fallback" viewBox="0 0 220 120" class="hidden h-[52px] w-auto" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(2, 74)">
+            <ellipse cx="26" cy="24" rx="22" ry="15" fill="#F29E38" stroke="#111111" stroke-width="2.5" />
+            <ellipse cx="10" cy="22" rx="8" ry="10" fill="#6B3E16" stroke="#111111" stroke-width="2.2" />
+            <circle cx="24" cy="18" r="1.8" fill="#111111" />
+            <circle cx="30" cy="18" r="1.8" fill="#111111" />
+            <circle cx="24" cy="26" r="1" fill="#111111" />
+            <circle cx="28" cy="28" r="1" fill="#111111" />
+          </g>
+          <!-- Beige skål-bund -->
+          <path d="M 36 86 Q 36 110 60 110 L 188 110 Q 212 110 212 86" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round" />
+          <path d="M 36 86 Q 36 110 60 110 L 188 110 Q 212 110 212 86" fill="none" stroke="#D9CEC1" stroke-width="6.5" stroke-linecap="round" />
+          <!-- Kat oppe til højre -->
+          <g transform="translate(142, 0)">
+            <polygon points="10,16 14,3 24,11" fill="#9E9E9E" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" />
+            <polygon points="36,11 46,2 48,16" fill="#9E9E9E" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" />
+            <ellipse cx="29" cy="23" rx="19" ry="15" fill="#9E9E9E" stroke="#111111" stroke-width="2.4" />
+            <ellipse cx="29" cy="29" rx="13" ry="9" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+            <circle cx="24" cy="17" r="2" fill="#111111" />
+            <circle cx="33" cy="17" r="2" fill="#111111" />
+            <polygon points="26,22 33,22 29.5,27" fill="#111111" />
+            <!-- Knurhår -->
+            <line x1="16" y1="26" x2="2" y2="23" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+            <line x1="16" y1="29" x2="2" y2="34" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+            <line x1="42" y1="26" x2="56" y2="23" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+            <line x1="42" y1="29" x2="55" y2="35" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+            <!-- Poter -->
+            <rect x="13" y="30" width="11" height="19" rx="5.5" fill="#9E9E9E" stroke="#111111" stroke-width="2.3" />
+            <rect x="33" y="30" width="11" height="19" rx="5.5" fill="#9E9E9E" stroke="#111111" stroke-width="2.3" />
+          </g>
+          <!-- JEKAS tekst -->
+          <text x="50" y="79" font-family="Arial Narrow, Impact, sans-serif" font-weight="900" font-size="45" fill="#4A2506" letter-spacing="-0.5">JEKAS</text>
+          <!-- HUND OG KAT tekst -->
+          <text x="115" y="100" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="19" fill="#4A2506" letter-spacing="0.2">HUND OG KAT</text>
+        </svg>
+      </a>
+
+      <!-- Grå pill-søgefelt i midten -->
+      <div class="flex-1 max-w-[440px] min-w-[200px]">
+        <div class="relative flex items-center">
+          <input
+            type="text"
+            placeholder="Søg efter produkter"
+            class="w-full bg-[#F1F1F1] text-[13px] text-[#333333] placeholder-[#7A7A7A] rounded-full py-2.5 pl-5 pr-11 focus:outline-none focus:ring-2 focus:ring-[#F6A526]/40"
+          />
+          <button
+            type="button"
+            aria-label="Søg"
+            class="absolute right-3.5 text-[#777777] hover:text-[#111111] transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Trustpilot + Log ind + Kurv -->
+      <div class="flex items-center gap-6 lg:gap-9">
+        <!-- Trustpilot -->
+        <div class="hidden sm:flex items-center gap-1 select-none" aria-label="Trustpilot">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#00B67A">
+            <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7-5.4-4.7 7.1-.6L12 2z"></path>
+          </svg>
+          <span class="text-[14px] font-bold tracking-tight text-[#191919]">Trustpilot</span>
+        </div>
+
+        <!-- Log ind & Kurv -->
+        <div class="flex items-center gap-5">
+          <button
+            id="login-btn"
+            type="button"
+            class="flex flex-col items-center text-[#333333] hover:text-black transition-colors"
+          >
+            <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="text-[11px] font-medium">Log ind</span>
+          </button>
+
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="relative flex flex-col items-center text-[#333333] hover:text-black transition-colors"
+          >
+            <div class="relative">
+              <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span
+                id="cart-badge"
+                class="hidden absolute -top-1.5 -right-2 bg-[#228B54] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+              >0</span>
+            </div>
+            <span class="text-[11px] font-medium">Kurv</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. ORANGE NAVIGATIONSBJÆLKE (#F6A526)
+       ========================================================= -->
+  <nav class="bg-[#F6A526]" aria-label="Hovedmenu">
+    <div class="max-w-[1220px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-8 lg:gap-x-10 gap-y-1.5 text-[13px] font-bold text-[#111111]">
+      <a href="#hund" class="hover:opacity-75 transition-opacity">Hund</a>
+      <a href="#kat" class="hover:opacity-75 transition-opacity">Kat</a>
+      <a href="#gnaver" class="hover:opacity-75 transition-opacity">Gnaver</a>
+      <a href="#interior" class="hover:opacity-75 transition-opacity">Interiør</a>
+      <a href="#tilbud" class="hover:opacity-75 transition-opacity">Tilbud</a>
+      <a href="#nyheder" class="hover:opacity-75 transition-opacity">Nyheder</a>
+      <a href="#maerker" class="hover:opacity-75 transition-opacity">Mærker</a>
+      <a href="#jul" class="hover:opacity-75 transition-opacity">Jul</a>
+      <a href="#gavekort" class="hover:opacity-75 transition-opacity">Gavekort</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       4. GRÅ FRI-FRAGT-BJÆLKE (#BDBDBD)
+       ========================================================= -->
+  <div class="bg-[#BDBDBD] text-[#111111] text-[13px] font-medium py-2.5 px-4 text-center">
+    <span id="shipping-bar-text">
+      Køb for <strong class="text-[#217C4B] font-semibold">499,00 DKK</strong> og få fri fragt til pakkeshop!
+    </span>
+  </div>
+
+  <!-- =========================================================
+       5. PRODUKTSIDE (1-til-1 layout + Integreret Hundesele-bundle)
+       ========================================================= -->
+  <main class="max-w-[1100px] mx-auto px-4 sm:px-6 pt-4 pb-24">
+    <!-- Brødkrumme -->
+    <div class="text-[11px] text-[#9A9A9A] mb-7 flex items-center gap-2">
+      <a href="#forside" class="hover:underline">Forside</a>
+      <span>&gt;</span>
+      <span class="text-[#555555]">Hunter Hilo Hundeline</span>
+    </div>
+
+    <!-- To-kolonne produktvisning -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+      <!-- VENSTRE KOLONNE: Produktbillede af Hunter Hilo Hundeline -->
+      <div class="md:col-span-6 lg:col-span-6 flex flex-col items-center justify-center">
+        <div
+          id="product-photo-container"
+          class="relative group w-full max-w-[490px] min-h-[340px] flex items-center justify-center rounded-xl transition-all"
+        >
+          <!-- Skjult filvælger til hundesnor -->
+          <input id="product-img-file-input" type="file" accept="image/*" class="hidden" />
+
+          <!-- Officielt Jekas produktbillede af Hunter Hilo Hundeline -->
+          <img
+            id="product-custom-img"
+            src="https://jekashundogkat.dk/media/iopt/catalog/product/cache/090d1373e15022165d9defc30ea19c43/image/37356115/hunter-hilo-hundeline.webp"
+            alt="Hunter Hilo Hundeline"
+            class="w-full h-auto max-h-[480px] object-contain select-none"
+            onerror="this.classList.add('hidden'); document.getElementById('product-fallback-svg')?.classList.remove('hidden');"
+          />
+
+          <!-- Fallback inline SVG (vises kun hvis eksternt billede er offline) -->
+          <svg
+            id="product-fallback-svg"
+            viewBox="0 0 540 420"
+            class="hidden w-full h-auto select-none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Hunter Hilo Hundeline"
+          >
+            <!-- Sort dressurline øverst -->
+            <g transform="translate(22, 22)">
+              <path d="M 105 56 C 46 56 46 20 112 24 C 154 27 166 44 214 44 L 340 44 C 426 44 452 72 452 104 C 452 138 424 156 346 156 L 76 156" fill="none" stroke="#2B2E30" stroke-width="11" stroke-linecap="round" />
+              <path d="M 105 56 C 46 56 46 20 112 24 C 154 27 166 44 214 44 L 340 44 C 426 44 452 72 452 104 C 452 138 424 156 346 156 L 76 156" fill="none" stroke="#5A5E61" stroke-width="5" stroke-dasharray="4 4" stroke-linecap="round" />
+              <circle cx="388" cy="58" r="11" fill="none" stroke="#B8BDC2" stroke-width="3.5" />
+              <!-- Hunter badge -->
+              <rect x="174" y="147" width="18" height="18" rx="3" fill="#6F7478" />
+              <circle cx="183" cy="156" r="5" fill="#9DC43B" />
+              <!-- Karabinhage venstre -->
+              <rect x="44" y="151" width="32" height="10" rx="4" fill="#D2D6DA" stroke="#7A8086" stroke-width="1.5" />
+              <circle cx="34" cy="156" r="7" fill="none" stroke="#8C9298" stroke-width="2.6" />
+            </g>
+            <!-- 9 farvevarianter nederst -->
+            <g transform="translate(55, 222)">
+              <g transform="translate(0,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#B11262"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(48,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#D14918"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(96,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#9E0B1A"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(144,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#0B3B8C"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(192,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#007E82"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(240,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#74A519"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(288,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#5A4231"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(336,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#A66573"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+              <g transform="translate(384,0)"><rect x="8" y="0" width="11" height="105" rx="3" fill="#466F33"/><rect x="5" y="18" width="17" height="17" rx="3" fill="#777D82"/><circle cx="13.5" cy="26.5" r="4.5" fill="#9DC43B"/><rect x="9" y="105" width="9" height="22" rx="3" fill="#C9CED3" stroke="#7E848A"/><circle cx="13.5" cy="136" r="6" fill="none" stroke="#8B9197" stroke-width="2.3"/></g>
+            </g>
+          </svg>
+
+          <!-- Diskrete hover-knapper til billede/URL/beskær (usynlige uden hover) -->
+          <div class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150 absolute top-2 right-2 flex flex-wrap items-center gap-1.5 z-10">
+            <button
+              id="upload-img-btn"
+              type="button"
+              class="bg-white/95 hover:bg-white text-[#222222] border border-gray-200 shadow-sm text-[11px] font-medium px-2.5 py-1 rounded-full"
+            >
+              Indsæt billede
+            </button>
+            <button
+              id="toggle-url-btn"
+              type="button"
+              class="bg-white/95 hover:bg-white text-[#222222] border border-gray-200 shadow-sm text-[11px] font-medium px-2.5 py-1 rounded-full"
+            >
+              URL
+            </button>
+            <button
+              id="open-crop-btn"
+              type="button"
+              class="hidden bg-white/95 hover:bg-white text-[#222222] border border-gray-200 shadow-sm text-[11px] font-medium px-2.5 py-1 rounded-full"
+            >
+              Beskær
+            </button>
+            <button
+              id="reset-img-btn"
+              type="button"
+              class="hidden bg-white/95 hover:bg-red-50 text-red-700 border border-gray-200 shadow-sm text-[11px] font-medium px-2.5 py-1 rounded-full"
+            >
+              Nulstil
+            </button>
+          </div>
+
+          <!-- URL-felt popup til hundesnor -->
+          <div
+            id="url-bar"
+            class="hidden absolute top-11 right-2 left-2 bg-white border border-gray-200 shadow-lg rounded-xl p-2 flex items-center gap-1.5 z-20"
+          >
+            <input
+              id="url-input"
+              type="url"
+              placeholder="Indsæt billed-URL til hundesnor..."
+              class="flex-1 text-[12px] px-2.5 py-1.5 border border-gray-200 rounded-lg focus:outline-none focus:border-[#228B54]"
+            />
+            <button
+              id="apply-url-btn"
+              type="button"
+              class="bg-[#228B54] hover:bg-[#1B7344] text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg"
+            >
+              Brug
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HØJRE KOLONNE: Produktinfo, købsboks, hundesele-bundle & fragtboks -->
+      <div class="md:col-span-6 lg:col-span-6 max-w-[490px] w-full">
+        <!-- Produkttitel -->
+        <h1 class="text-[28px] sm:text-[31px] font-extrabold text-[#111111] leading-tight tracking-tight mb-3">
+          Hunter Hilo Hundeline
+        </h1>
+
+        <!-- Pris -->
+        <div id="main-price" class="text-[21px] font-bold text-[#111111] leading-snug">
+          Fra 209,95 DKK
+        </div>
+
+        <!-- Betal med Anyday -->
+        <div class="text-[11px] text-[#555555] mt-0.5 mb-4">
+          Betal med <strong class="font-bold text-[#111111]">Anyday</strong>
+        </div>
+
+        <!-- Kort beskrivelse + punkter -->
+        <p class="text-[12.5px] font-bold text-[#222222] mb-2">
+          Denne dressurline giver fleksibilitet
+        </p>
+        <ul class="space-y-1.5 text-[12px] text-[#666666] mb-5 pl-4 list-disc">
+          <li>Fremstillet i 3D Mesh</li>
+          <li>Behagelig komfort</li>
+          <li>Lækker at have i hånden</li>
+          <li>Smart i flotte farver</li>
+        </ul>
+
+        <!-- Størrelse dropdown -->
+        <div class="mb-3.5">
+          <label for="size-select" class="block text-[12px] font-bold text-[#111111] mb-1.5">
+            Størrelse <span class="text-[#D93025]">*</span>
+          </label>
+          <select id="size-select" class="jekas-select">
+            <option value="">Vælg en valgmulighed...</option>
+            <option value="S" data-price="209.95">S (15 mm / 200 cm)</option>
+            <option value="M" data-price="249.95">M +40,00 DKK (20 mm / 200 cm)</option>
+            <option value="L" data-price="279.95">L +70,00 DKK (25 mm / 200 cm)</option>
+          </select>
+        </div>
+
+        <!-- Farve dropdown -->
+        <div class="mb-4">
+          <label for="color-select" class="block text-[12px] font-bold text-[#111111] mb-1.5">
+            Farve <span class="text-[#D93025]">*</span>
+          </label>
+          <select id="color-select" class="jekas-select">
+            <option value="">Vælg en valgmulighed...</option>
+            <option value="Antracit / Sort">Antracit / Sort</option>
+            <option value="Mørkeblå">Mørkeblå</option>
+            <option value="Olivengrøn">Olivengrøn</option>
+            <option value="Rød">Rød</option>
+            <option value="Brun">Brun</option>
+            <option value="Petrol / Turkis">Petrol / Turkis</option>
+            <option value="Pink / Bær">Pink / Bær</option>
+            <option value="Orange">Orange</option>
+            <option value="Limegrøn">Limegrøn</option>
+          </select>
+        </div>
+
+        <!-- Lagerstatus -->
+        <div class="flex items-center gap-2 text-[12px] text-[#555555] mb-3.5">
+          <span class="w-2 h-2 rounded-full bg-[#228B54] inline-block"></span>
+          <span>På lager</span>
+        </div>
+
+        <!-- Antal + Tilføj til kurv -->
+        <div class="flex items-center gap-3 mb-4">
+          <input
+            id="qty-input"
+            type="number"
+            min="1"
+            value="1"
+            aria-label="Antal"
+            class="w-[74px] h-[44px] bg-[#F2F2F2] text-[#111111] text-[13px] font-semibold text-center rounded-full border border-transparent focus:outline-none focus:border-[#228B54]"
+          />
+          <button
+            id="add-to-cart-btn"
+            type="button"
+            class="flex-1 h-[44px] bg-[#228B54] hover:bg-[#1B7344] active:scale-[0.99] text-white text-[13.5px] font-bold rounded-full transition-all shadow-sm"
+          >
+            Tilføj til kurv
+          </button>
+        </div>
+
+        <!-- =====================================================
+             INTEGRERET BUNDLE-UPSELL (Hundesele i Jekas' designsystem)
+             Skjules i "Original side"-tilstand, vises i "Med bundle"
+             ===================================================== -->
+        <section
+          id="bundle-upsell-section"
+          aria-label="Køb sættet og spar"
+          class="mb-4 transition-all"
+        >
+          <!-- Overskrift som i referencebilledet, tilpasset Jekas' stil -->
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11.5px] font-bold tracking-[0.06em] uppercase text-[#222222]">
+              KØB SÆTTET OG SPAR 15%
+            </h2>
+            <span class="text-[10.5px] font-semibold text-[#228B54] bg-[#EAF6EF] px-2.5 py-0.5 rounded-full">
+              Matchende 3D Mesh-sæt
+            </span>
+          </div>
+
+          <!-- Bundle-kort i Jekas' farver, hjørner og kanter -->
+          <div class="bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+            <!-- Venstre: Produktbillede af Hunter Hilo Comfort Hundesele -->
+            <div
+              id="bundle-photo-container"
+              class="sm:col-span-4 bg-[#EFEFEF] relative group flex flex-col items-center justify-center p-3.5 min-h-[180px] transition-all overflow-hidden"
+            >
+              <!-- Skjult filvælger til hundesele -->
+              <input id="bundle-img-file-input" type="file" accept="image/*" class="hidden" />
+
+              <!-- Officielt Jekas produktbillede af Hunter Hilo Comfort Hundesele -->
+              <img
+                id="bundle-custom-img"
+                src="https://jekashundogkat.dk/media/iopt/catalog/product/cache/1e8929d778e6af3196613a5afbef0b9e/image/364865ba/hunter-hilo-comfort.webp"
+                alt="Hunter Hilo Comfort Hundesele"
+                class="w-full h-full max-h-[168px] object-contain mix-blend-multiply select-none"
+                onerror="this.classList.add('hidden'); document.getElementById('bundle-fallback-svg')?.classList.remove('hidden');"
+              />
+
+              <!-- Fallback inline SVG af hundesele (vises kun ved fejl/offline) -->
+              <svg
+                id="bundle-fallback-svg"
+                viewBox="0 0 180 180"
+                class="hidden w-full max-w-[132px] h-auto select-none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Hunter Hilo Comfort Hundesele"
+              >
+                <g transform="translate(18, 18)">
+                  <path
+                    id="bundle-svg-body"
+                    d="M 42 26 C 48 16 96 16 102 26 L 122 80 C 128 96 116 122 96 128 L 72 136 L 48 128 C 28 122 16 96 22 80 Z"
+                    fill="#2B2E30"
+                    stroke="#17191A"
+                    stroke-width="3"
+                  />
+                  <ellipse cx="72" cy="54" rx="20" ry="22" fill="#EFEFEF" stroke="#17191A" stroke-width="2.5" />
+                  <rect x="61" y="88" width="22" height="16" rx="3" fill="#6F7478" />
+                  <circle cx="72" cy="96" r="5" fill="#9DC43B" />
+                  <path d="M 54 14 Q 72 4 90 14" fill="none" stroke="#9EA4AA" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <!-- Diskrete hover-knapper til hundesele-billede / URL / beskæring -->
+              <div class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150 absolute top-1.5 right-1.5 flex flex-wrap justify-end gap-1 z-10">
+                <button
+                  id="bundle-upload-img-btn"
+                  type="button"
+                  class="bg-white/95 hover:bg-white text-[#222222] border border-gray-200 shadow-sm text-[10px] font-medium px-2 py-0.5 rounded-full"
+                >
+                  Billede
+                </button>
+                <button
+                  id="bundle-toggle-url-btn"
+                  type="button"
+                  class="bg-white/95 hover:bg-white text-[#222222] border border-gray-200 shadow-sm text-[10px] font-medium px-2 py-0.5 rounded-full"
+                >
+                  URL
+                </button>
+                <button
+                  id="bundle-open-crop-btn"
+                  type="button"
+                  class="hidden bg-white/95 hover:bg-white text-[#222222] border border-gray-200 shadow-sm text-[10px] font-medium px-2 py-0.5 rounded-full"
+                >
+                  Beskær
+                </button>
+                <button
+                  id="bundle-reset-img-btn"
+                  type="button"
+                  class="hidden bg-white/95 hover:bg-red-50 text-red-700 border border-gray-200 shadow-sm text-[10px] font-medium px-2 py-0.5 rounded-full"
+                >
+                  Nulstil
+                </button>
+              </div>
+
+              <!-- URL-felt popup til hundesele -->
+              <div
+                id="bundle-url-bar"
+                class="hidden absolute inset-x-1.5 bottom-1.5 bg-white border border-gray-200 shadow-lg rounded-lg p-1.5 flex items-center gap-1 z-20"
+              >
+                <input
+                  id="bundle-url-input"
+                  type="url"
+                  placeholder="Indsæt sele-URL..."
+                  class="flex-1 min-w-0 text-[10.5px] px-2 py-1 border border-gray-200 rounded focus:outline-none focus:border-[#228B54]"
+                />
+                <button
+                  id="bundle-apply-url-btn"
+                  type="button"
+                  class="bg-[#228B54] hover:bg-[#1B7344] text-white text-[10px] font-semibold px-2 py-1 rounded shrink-0"
+                >
+                  OK
+                </button>
+              </div>
+            </div>
+
+            <!-- Højre: Hundesele-detaljer, + Begge CTA, størrelse & farver -->
+            <div class="sm:col-span-8 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+              <!-- Top-række: Navn + Grøn "+ Begge" knap i Jekas' pill-stil -->
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-[13.5px] font-bold text-[#111111] leading-tight">
+                    Hunter Hilo Comfort
+                  </h3>
+                  <p class="text-[11.5px] text-[#666666] leading-snug mt-0.5">
+                    Hundesele i 3D Mesh · <span id="bundle-color-subtitle" class="text-[#333333] font-medium">Antracit</span>
+                  </p>
+                </div>
+
+                <!-- "+ Begge" CTA-knap i Jekas' mørkegrønne konverteringsfarve -->
+                <button
+                  id="add-bundle-btn"
+                  type="button"
+                  class="inline-flex items-center gap-2 bg-[#228B54] hover:bg-[#1B7344] active:scale-[0.98] text-white rounded-full px-3.5 py-2 text-[11.5px] font-bold transition-all shadow-sm shrink-0"
+                >
+                  <span>+ Begge</span>
+                  <span id="bundle-compare-price" class="line-through text-white/70 font-normal text-[10.5px]">419,90</span>
+                  <span id="bundle-sale-price" class="font-bold">356,90 kr.</span>
+                </button>
+              </div>
+
+              <!-- Størrelse dropdown med hals- og brystmål -->
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-1 mb-1">
+                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#222222]">Størrelse</span>
+                  <span id="bundle-size-dims" class="text-[10.5px] text-[#777777]">Hals 37–42 cm · Bryst 46–52 cm</span>
+                </div>
+                <select id="bundle-size-select" class="jekas-select has-value !py-2 !text-[12px]">
+                  <option value="XXS" data-price="209.95" data-dims="Hals 26–30 cm · Bryst 31–33 cm">XXS – Mini hunde (209,95 DKK)</option>
+                  <option value="XS" data-price="209.95" data-dims="Hals 30–35 cm · Bryst 35–37 cm">XS – Små hunde (209,95 DKK)</option>
+                  <option value="XS-S" data-price="219.95" data-dims="Hals 33–38 cm · Bryst 40–46 cm">XS–S – Lille/mellem (219,95 DKK)</option>
+                  <option value="S" data-price="229.95" data-dims="Hals 37–42 cm · Bryst 46–52 cm" selected>S – Små/mellem hunde (229,95 DKK)</option>
+                  <option value="S-M" data-price="249.95" data-dims="Hals 43–48 cm · Bryst 52–58 cm">S–M – Mellem hunde (249,95 DKK)</option>
+                  <option value="M" data-price="269.95" data-dims="Hals 48–55 cm · Bryst 58–65 cm">M – Mellem/store (269,95 DKK)</option>
+                  <option value="M-L" data-price="289.95" data-dims="Hals 54–60 cm · Bryst 65–72 cm">M–L – Store hunde (289,95 DKK)</option>
+                  <option value="L" data-price="309.95" data-dims="Hals 60–68 cm · Bryst 72–80 cm">L – Meget store hunde (309,95 DKK)</option>
+                </select>
+              </div>
+
+              <!-- Farve-swatches -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#222222]">Farve</span>
+                  <span id="bundle-color-label" class="text-[10.5px] uppercase tracking-wide text-[#777777]">ANTRACIT</span>
+                </div>
+                <div id="bundle-swatches" class="flex flex-wrap items-center gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Leverings- og fragtboks (1-til-1 fra skærmbilledet) -->
+        <div class="bg-[#F7F7F7] rounded-xl p-4 space-y-2.5 text-[12px] text-[#333333]">
+          <div class="flex items-center gap-2.5 font-bold text-[#111111]">
+            <svg class="w-4 h-4 shrink-0 text-[#333333]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>Fri fragt pakkeshop v/køb over 499,-</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-[#555555]">
+            <svg class="w-4 h-4 shrink-0 text-[#555555]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span>Fragt til Pakkeshop 39,- · 1-3 dages levering.</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-[#555555]">
+            <svg class="w-4 h-4 shrink-0 text-[#555555]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Gratis afhentning i butik</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       6. FLYDENDE WIDGETS FRA SKÆRMBILLEDET
+       ========================================================= -->
+  <!-- Nederst til venstre: "Få 10% på din ordre" -->
+  <button
+    id="discount-widget-btn"
+    type="button"
+    class="fixed bottom-4 left-4 z-30 flex items-center gap-2.5 bg-white border border-gray-200 shadow-md hover:shadow-lg rounded-full pr-4 pl-1.5 py-1.5 transition-all"
+  >
+    <span class="w-8 h-8 rounded-full bg-[#1C64C8] text-white flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5"></path>
+      </svg>
+    </span>
+    <span class="text-[12px] font-bold text-[#111111]">Få 10% på din ordre</span>
+  </button>
+
+  <!-- Midt-højre: Lille værktøjsbjælke fra skærmbilledet -->
+  <div class="hidden sm:flex fixed right-3 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-3 bg-white border border-gray-200 shadow-md rounded-full py-3 px-2 text-[#444444]">
+    <span title="Afspil" class="cursor-pointer hover:text-black">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+    </span>
+    <span title="Tilgængelighed" class="cursor-pointer hover:text-black">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6"></path><path d="M9 13h6"></path></svg>
+    </span>
+    <span title="Oplæsning" class="cursor-pointer hover:text-black">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+    </span>
+  </div>
+
+  <!-- Nederst til højre: reCAPTCHA-badge -->
+  <div class="fixed bottom-3 right-3 z-20 w-10 h-10 bg-white border border-gray-200 shadow-md rounded-lg flex items-center justify-center" title="Beskyttet af reCAPTCHA">
+    <svg class="w-6 h-6" viewBox="0 0 48 48">
+      <path fill="#1C3AA9" d="M24 8a16 16 0 0 1 13.86 8H32l8 8 8-8h-5.2A20 20 0 0 0 24 4v4z" />
+      <path fill="#4285F4" d="M24 40a16 16 0 0 1-13.86-8H16l-8-8-8 8h5.2A20 20 0 0 0 24 44v-4z" />
+      <path fill="#ABABAB" d="M8 24a16 16 0 0 1 16-16V4A20 20 0 0 0 4 24h4z" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       7. SKIFTEKNAP I BUNDEN (Original side <-> Med bundle + Skjul til skærmbillede)
+       ========================================================= -->
+  <div
+    id="mode-switcher-bar"
+    style="background-color: #1A1A1A;"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#1A1A1A] text-white p-1.5 rounded-full shadow-xl flex items-center gap-1 border border-neutral-700"
+  >
+    <button
+      id="mode-original-btn"
+      type="button"
+      class="px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all text-neutral-200 hover:text-white hover:bg-white/10"
+    >
+      Original side
+    </button>
+    <button
+      id="mode-bundle-btn"
+      type="button"
+      class="px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all bg-[#228B54] text-white shadow-sm"
+    >
+      Med bundle
+    </button>
+    <button
+      id="hide-switcher-btn"
+      type="button"
+      title="Skjul denne bjælke til rene PowerPoint-skærmbilleder (tryk B for at vise igen)"
+      class="ml-0.5 w-7 h-7 rounded-full flex items-center justify-center text-neutral-300 hover:text-white hover:bg-white/10 transition-colors"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Diskret gendannelses-knap når skiftebjælken er skjult til skærmbilleder -->
+  <button
+    id="show-switcher-dot"
+    type="button"
+    title="Vis Original / Med bundle skifteknap"
+    style="background-color: #1A1A1A;"
+    class="hidden fixed bottom-2 left-1/2 -translate-x-1/2 z-40 bg-[#1A1A1A] hover:bg-black text-white text-[10.5px] font-medium px-3 py-1 rounded-full shadow-md transition-all"
+  >
+    Vis visningsknap
+  </button>
+
+  <!-- =========================================================
+       8. INDKØBSKURV (Slide-in drawer)
+       ========================================================= -->
+  <div id="cart-overlay" class="hidden fixed inset-0 bg-black/40 z-50 transition-opacity"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-[390px] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col"
+  >
+    <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+      <h2 class="text-[16px] font-bold text-[#111111]">Din indkøbskurv</h2>
+      <button id="close-cart-btn" type="button" class="text-gray-500 hover:text-black p-1 rounded-lg">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Fri fragt fremgang i kurven -->
+    <div class="px-5 py-3 bg-[#F7F7F7] border-b border-gray-200 text-[12px]">
+      <div id="cart-shipping-msg" class="text-[#333333] mb-1.5">
+        Køb for <strong>499,00 DKK</strong> mere for fri fragt til pakkeshop.
+      </div>
+      <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+        <div id="cart-shipping-progress" class="h-full bg-[#228B54] transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Kurv-liste -->
+    <div id="cart-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Kurv-footer -->
+    <div class="p-5 border-t border-gray-200 bg-white space-y-3">
+      <div id="cart-savings-row" class="hidden flex items-center justify-between text-[12.5px] text-[#228B54] font-semibold">
+        <span>Sætrabat (15%)</span>
+        <span id="cart-savings-amount">-0,00 DKK</span>
+      </div>
+      <div class="flex items-center justify-between text-[15px] font-bold text-[#111111]">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">0,00 DKK</span>
+      </div>
+      <button
+        id="checkout-btn"
+        type="button"
+        class="w-full h-[44px] bg-[#228B54] hover:bg-[#1B7344] text-white text-[13.5px] font-bold rounded-full transition-colors"
+      >
+        Gå til betaling
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       9. BESKÆRINGSMODAL (til brugeruploadede billeder)
+       ========================================================= -->
+  <div id="crop-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-[680px] w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-[15px] font-bold text-[#111111]">Beskær billede</h3>
+          <p class="text-[11.5px] text-[#666666]">Træk en firkant rundt om produktet</p>
+        </div>
+        <button id="close-crop-modal-btn" type="button" class="text-gray-500 hover:text-black p-1">✕</button>
+      </div>
+      <div class="p-4 bg-[#F3F3F3] flex items-center justify-center">
+        <canvas id="crop-canvas" class="max-w-full max-h-[60vh] cursor-crosshair rounded-lg bg-white shadow-inner"></canvas>
+      </div>
+      <div class="px-5 py-3.5 border-t border-gray-200 flex items-center justify-end gap-2">
+        <button id="cancel-crop-btn" type="button" class="px-4 py-2 text-[12.5px] font-semibold text-[#555555] hover:text-black rounded-full">
+          Annuller
+        </button>
+        <button id="confirm-crop-btn" type="button" class="px-5 py-2 text-[12.5px] font-bold bg-[#228B54] hover:bg-[#1B7344] text-white rounded-full">
+          Anvend beskæring
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifikation (erstatter alert()) -->
+  <div
+    id="toast-box"
+    class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 transition-opacity duration-200 bg-[#111111] text-white text-[12.5px] font-medium px-4 py-2.5 rounded-full shadow-lg"
+  ></div>
+
+  <!-- =========================================================
+       10. INTERAKTIV JAVASCRIPT
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // KONSTANTER & HJÆLPEFUNKTIONER
+      // =========================================================
+      const FREE_SHIPPING_THRESHOLD = 499;
+      const BUNDLE_DISCOUNT_RATE = 0.15;
+
+      const BUNDLE_COLORS = [
+        { name: 'Antracit', hex: '#2B2E30' },
+        { name: 'Mørkeblå', hex: '#1E345A' },
+        { name: 'Olivengrøn', hex: '#435842' },
+        { name: 'Rød', hex: '#8F2430' },
+        { name: 'Brun', hex: '#6E5A49' },
+        { name: 'Petrol', hex: '#007E82' },
+        { name: 'Pink', hex: '#B11262' }
+      ];
+
+      let selectedBundleColor = BUNDLE_COLORS[0];
+      let cartItems = [];
+      let toastTimer = null;
+
+      function formatDKK(amount) {
+        return amount.toFixed(2).replace('.', ',') + ' DKK';
+      }
+
+      function formatShortKr(amount) {
+        return amount.toFixed(2).replace('.', ',') + ' kr.';
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast-box');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      // =========================================================
+      // VISNINGSTILSTAND (Original side <-> Med bundle + Skjul knap)
+      // =========================================================
+      const bundleSection = document.getElementById('bundle-upsell-section');
+      const modeOriginalBtn = document.getElementById('mode-original-btn');
+      const modeBundleBtn = document.getElementById('mode-bundle-btn');
+      const modeSwitcherBar = document.getElementById('mode-switcher-bar');
+      const hideSwitcherBtn = document.getElementById('hide-switcher-btn');
+      const showSwitcherDot = document.getElementById('show-switcher-dot');
+
+      function setPageMode(mode) {
+        if (!bundleSection || !modeOriginalBtn || !modeBundleBtn) return;
+        if (mode === 'original') {
+          bundleSection.classList.add('hidden');
+          modeOriginalBtn.className = 'px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all bg-[#F6A526] text-[#111111] shadow-sm';
+          modeBundleBtn.className = 'px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all text-neutral-200 hover:text-white hover:bg-white/10';
+        } else {
+          bundleSection.classList.remove('hidden');
+          modeBundleBtn.className = 'px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all bg-[#228B54] text-white shadow-sm';
+          modeOriginalBtn.className = 'px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all text-neutral-200 hover:text-white hover:bg-white/10';
+        }
+      }
+
+      modeOriginalBtn?.addEventListener('click', () => setPageMode('original'));
+      modeBundleBtn?.addEventListener('click', () => setPageMode('bundle'));
+
+      hideSwitcherBtn?.addEventListener('click', () => {
+        modeSwitcherBar?.classList.add('hidden');
+        showSwitcherDot?.classList.remove('hidden');
+        showToast('Visningsbjælke skjult – klar til skærmbillede (tryk B for at vise)');
+      });
+
+      showSwitcherDot?.addEventListener('click', () => {
+        modeSwitcherBar?.classList.remove('hidden');
+        showSwitcherDot?.classList.add('hidden');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'b' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'SELECT') {
+          const isHidden = modeSwitcherBar?.classList.contains('hidden');
+          if (isHidden) {
+            modeSwitcherBar?.classList.remove('hidden');
+            showSwitcherDot?.classList.add('hidden');
+          }
+        }
+      });
+
+      // =========================================================
+      // HOVEDPRODUKT (HUNDELINE) LOGIK
+      // =========================================================
+      const sizeSelect = document.getElementById('size-select');
+      const colorSelect = document.getElementById('color-select');
+      const mainPriceEl = document.getElementById('main-price');
+      const qtyInput = document.getElementById('qty-input');
+      const addToCartBtn = document.getElementById('add-to-cart-btn');
+
+      function getCurrentLeashPrice() {
+        const opt = sizeSelect?.selectedOptions?.[0];
+        const parsed = parseFloat(opt?.dataset?.price || '');
+        return isNaN(parsed) ? 209.95 : parsed;
+      }
+
+      sizeSelect?.addEventListener('change', () => {
+        if (sizeSelect.value) {
+          sizeSelect.classList.add('has-value');
+          if (mainPriceEl) mainPriceEl.textContent = formatDKK(getCurrentLeashPrice());
+        } else {
+          sizeSelect.classList.remove('has-value');
+          if (mainPriceEl) mainPriceEl.textContent = 'Fra 209,95 DKK';
+        }
+        updateBundleUI();
+      });
+
+      colorSelect?.addEventListener('change', () => {
+        if (colorSelect.value) {
+          colorSelect.classList.add('has-value');
+        } else {
+          colorSelect.classList.remove('has-value');
+        }
+      });
+
+      addToCartBtn?.addEventListener('click', () => {
+        const sizeVal = sizeSelect?.value || 'S';
+        const colorVal = colorSelect?.value || 'Antracit / Sort';
+        const qty = Math.max(1, parseInt(qtyInput?.value || '1', 10) || 1);
+        const unitPrice = getCurrentLeashPrice();
+
+        cartItems.push({
+          id: Date.now() + Math.random(),
+          title: 'Hunter Hilo Hundeline',
+          variant: `Str. ${sizeVal} · ${colorVal}`,
+          qty,
+          unitPrice,
+          originalUnitPrice: unitPrice,
+          isBundle: false
+        });
+
+        renderCart();
+        openCart();
+        showToast('Hunter Hilo Hundeline lagt i kurven');
+      });
+
+      // =========================================================
+      // BUNDLE-UPSELL (HUNDESELE) LOGIK
+      // =========================================================
+      const bundleSizeSelect = document.getElementById('bundle-size-select');
+      const bundleSizeDims = document.getElementById('bundle-size-dims');
+      const bundleColorLabel = document.getElementById('bundle-color-label');
+      const bundleColorSubtitle = document.getElementById('bundle-color-subtitle');
+      const bundleSwatchesEl = document.getElementById('bundle-swatches');
+      const bundleComparePriceEl = document.getElementById('bundle-compare-price');
+      const bundleSalePriceEl = document.getElementById('bundle-sale-price');
+      const addBundleBtn = document.getElementById('add-bundle-btn');
+      const bundleSvgBody = document.getElementById('bundle-svg-body');
+
+      function getSelectedHarnessData() {
+        const opt = bundleSizeSelect?.selectedOptions?.[0];
+        return {
+          size: bundleSizeSelect?.value || 'S',
+          price: parseFloat(opt?.dataset?.price || '229.95'),
+          dims: opt?.dataset?.dims || 'Hals 37–42 cm · Bryst 46–52 cm'
+        };
+      }
+
+      function renderBundleSwatches() {
+        if (!bundleSwatchesEl) return;
+        bundleSwatchesEl.innerHTML = '';
+
+        BUNDLE_COLORS.forEach((color) => {
+          const isSelected = color.name === selectedBundleColor.name;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = color.name;
+          btn.setAttribute('aria-label', `Vælg farve ${color.name}`);
+          btn.className = 'bundle-swatch w-6 h-6 rounded-full flex items-center justify-center border border-black/15';
+          btn.style.backgroundColor = color.hex;
+          if (isSelected) {
+            btn.style.boxShadow = '0 0 0 2px #F7F7F7, 0 0 0 3.5px #228B54';
+            btn.innerHTML = '<svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          }
+          btn.addEventListener('click', () => {
+            selectedBundleColor = color;
+            if (bundleSvgBody) bundleSvgBody.setAttribute('fill', color.hex);
+            renderBundleSwatches();
+            updateBundleUI();
+          });
+          bundleSwatchesEl.appendChild(btn);
+        });
+      }
+
+      function updateBundleUI() {
+        const harness = getSelectedHarnessData();
+        const leashPrice = getCurrentLeashPrice();
+        const combinedOriginal = leashPrice + harness.price;
+        const combinedSale = combinedOriginal * (1 - BUNDLE_DISCOUNT_RATE);
+
+        if (bundleSizeDims) bundleSizeDims.textContent = harness.dims;
+        if (bundleColorLabel) bundleColorLabel.textContent = selectedBundleColor.name.toUpperCase();
+        if (bundleColorSubtitle) bundleColorSubtitle.textContent = selectedBundleColor.name;
+        if (bundleComparePriceEl) bundleComparePriceEl.textContent = combinedOriginal.toFixed(2).replace('.', ',');
+        if (bundleSalePriceEl) bundleSalePriceEl.textContent = formatShortKr(combinedSale);
+      }
+
+      bundleSizeSelect?.addEventListener('change', updateBundleUI);
+
+      addBundleBtn?.addEventListener('click', () => {
+        const harness = getSelectedHarnessData();
+        const leashSize = sizeSelect?.value || 'S';
+        const leashColor = colorSelect?.value || selectedBundleColor.name;
+        const leashPrice = getCurrentLeashPrice();
+        const combinedOriginal = leashPrice + harness.price;
+        const combinedSale = combinedOriginal * (1 - BUNDLE_DISCOUNT_RATE);
+
+        cartItems.push({
+          id: Date.now() + Math.random(),
+          title: 'Sæt: Hunter Hilo Hundeline + Comfort Sele',
+          variant: `Line str. ${leashSize} (${leashColor}) + Sele str. ${harness.size} (${selectedBundleColor.name})`,
+          qty: 1,
+          unitPrice: combinedSale,
+          originalUnitPrice: combinedOriginal,
+          isBundle: true
+        });
+
+        renderCart();
+        openCart();
+        showToast('Sæt med 15% rabat lagt i kurven!');
+      });
+
+      // =========================================================
+      // INDKØBSKURV LOGIK
+      // =========================================================
+      const cartOverlay = document.getElementById('cart-overlay');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const closeCartBtn = document.getElementById('close-cart-btn');
+      const cartList = document.getElementById('cart-list');
+      const cartBadge = document.getElementById('cart-badge');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+      const cartSavingsRow = document.getElementById('cart-savings-row');
+      const cartSavingsAmount = document.getElementById('cart-savings-amount');
+      const cartShippingMsg = document.getElementById('cart-shipping-msg');
+      const cartShippingProgress = document.getElementById('cart-shipping-progress');
+      const shippingBarText = document.getElementById('shipping-bar-text');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const discountWidgetBtn = document.getElementById('discount-widget-btn');
+      const loginBtn = document.getElementById('login-btn');
+
+      function openCart() {
+        cartOverlay?.classList.remove('hidden');
+        cartDrawer?.classList.remove('translate-x-full');
+      }
+
+      function closeCart() {
+        cartOverlay?.classList.add('hidden');
+        cartDrawer?.classList.add('translate-x-full');
+      }
+
+      openCartBtn?.addEventListener('click', openCart);
+      closeCartBtn?.addEventListener('click', closeCart);
+      cartOverlay?.addEventListener('click', closeCart);
+
+      checkoutBtn?.addEventListener('click', () => {
+        if (cartItems.length === 0) {
+          showToast('Din kurv er tom');
+          return;
+        }
+        showToast('Demo: Videre til Jekas betaling');
+      });
+
+      discountWidgetBtn?.addEventListener('click', () => {
+        showToast('Tilmeld nyhedsbrev og få 10% rabat på din første ordre');
+      });
+
+      loginBtn?.addEventListener('click', () => {
+        showToast('Demo: Log ind på din Jekas-konto');
+      });
+
+      function renderCart() {
+        if (!cartList) return;
+        const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+        const totalSavings = cartItems.reduce((sum, item) => sum + (item.originalUnitPrice - item.unitPrice) * item.qty, 0);
+
+        if (cartBadge) {
+          if (totalQty > 0) {
+            cartBadge.textContent = String(totalQty);
+            cartBadge.classList.remove('hidden');
+          } else {
+            cartBadge.classList.add('hidden');
+          }
+        }
+
+        if (cartSubtotal) cartSubtotal.textContent = formatDKK(subtotal);
+
+        if (cartSavingsRow && cartSavingsAmount) {
+          if (totalSavings > 0.01) {
+            cartSavingsRow.classList.remove('hidden');
+            cartSavingsAmount.textContent = '-' + formatDKK(totalSavings);
+          } else {
+            cartSavingsRow.classList.add('hidden');
+          }
+        }
+
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+        const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+
+        if (cartShippingProgress) cartShippingProgress.style.width = progress + '%';
+
+        if (remaining <= 0) {
+          if (cartShippingMsg) cartShippingMsg.innerHTML = '<span class="text-[#228B54] font-semibold">Du har opnået fri fragt til pakkeshop!</span>';
+          if (shippingBarText) shippingBarText.innerHTML = '<strong class="text-[#217C4B] font-semibold">Tillykke!</strong> Du har nu opnået fri fragt til pakkeshop!';
+        } else {
+          if (cartShippingMsg) cartShippingMsg.innerHTML = `Køb for <strong>${formatDKK(remaining)}</strong> mere for fri fragt til pakkeshop.`;
+          if (shippingBarText) shippingBarText.innerHTML = `Køb for <strong class="text-[#217C4B] font-semibold">${formatDKK(remaining)}</strong> og få fri fragt til pakkeshop!`;
+        }
+
+        if (cartItems.length === 0) {
+          cartList.innerHTML = '<div class="text-center py-12 text-[13px] text-[#777777]">Der er ingen produkter i din indkøbskurv.</div>';
+          return;
+        }
+
+        cartList.innerHTML = '';
+        cartItems.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 bg-[#F7F7F7] rounded-xl border border-[#EBEBEB] flex items-start justify-between gap-3';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-[13px] font-bold text-[#111111] leading-snug">${item.title}</div>
+              <div class="text-[11.5px] text-[#666666] mt-0.5">${item.variant}</div>
+              <div class="mt-2 flex items-center gap-2 text-[12.5px]">
+                <span class="font-bold text-[#111111]">${formatDKK(item.unitPrice * item.qty)}</span>
+                ${item.isBundle ? `<span class="line-through text-[11px] text-[#888888]">${formatDKK(item.originalUnitPrice * item.qty)}</span><span class="text-[10px] font-bold text-[#228B54] bg-[#EAF6EF] px-2 py-0.5 rounded-full">-15%</span>` : ''}
+              </div>
+            </div>
+            <button type="button" class="text-[11px] text-[#888888] hover:text-red-600 font-medium shrink-0" data-remove-id="${item.id}">Fjern</button>
+          `;
+          row.querySelector('[data-remove-id]')?.addEventListener('click', () => {
+            cartItems = cartItems.filter((x) => x.id !== item.id);
+            renderCart();
+          });
+          cartList.appendChild(row);
+        });
+      }
+
+      // =========================================================
+      // BILLEDE UPLOAD, URL, DRAG-AND-DROP & BESKÆRING (BEGGE BILLEDER)
+      // =========================================================
+      const LEASH_STORAGE_KEY = 'jekas_hunter_hilo_leash_img_v3';
+      const BUNDLE_STORAGE_KEY = 'jekas_hunter_hilo_harness_img_v3';
+      const DEFAULT_LEASH_IMG_URL = 'https://jekashundogkat.dk/media/iopt/catalog/product/cache/090d1373e15022165d9defc30ea19c43/image/37356115/hunter-hilo-hundeline.webp';
+      const DEFAULT_BUNDLE_IMG_URL = 'https://jekashundogkat.dk/media/iopt/catalog/product/cache/1e8929d778e6af3196613a5afbef0b9e/image/364865ba/hunter-hilo-comfort.webp';
+
+      let rawLoadedImage = null;
+      let rawBundleImage = null;
+      let activeCropTarget = 'leash';
+
+      const photoContainer = document.getElementById('product-photo-container');
+      const customImg = document.getElementById('product-custom-img');
+      const fallbackSvg = document.getElementById('product-fallback-svg');
+      const fileInput = document.getElementById('product-img-file-input');
+      const uploadBtn = document.getElementById('upload-img-btn');
+      const openCropBtn = document.getElementById('open-crop-btn');
+      const resetImgBtn = document.getElementById('reset-img-btn');
+      const toggleUrlBtn = document.getElementById('toggle-url-btn');
+      const urlBar = document.getElementById('url-bar');
+      const urlInput = document.getElementById('url-input');
+      const applyUrlBtn = document.getElementById('apply-url-btn');
+
+      const bundlePhotoContainer = document.getElementById('bundle-photo-container');
+      const bundleCustomImg = document.getElementById('bundle-custom-img');
+      const bundleFallbackSvg = document.getElementById('bundle-fallback-svg');
+      const bundleFileInput = document.getElementById('bundle-img-file-input');
+      const bundleUploadBtn = document.getElementById('bundle-upload-img-btn');
+      const bundleOpenCropBtn = document.getElementById('bundle-open-crop-btn');
+      const bundleResetImgBtn = document.getElementById('bundle-reset-img-btn');
+      const bundleToggleUrlBtn = document.getElementById('bundle-toggle-url-btn');
+      const bundleUrlBar = document.getElementById('bundle-url-bar');
+      const bundleUrlInput = document.getElementById('bundle-url-input');
+      const bundleApplyUrlBtn = document.getElementById('bundle-apply-url-btn');
+
+      function applyProductImageSrc(src, saveToStorage) {
+        if (!customImg || !fallbackSvg) return;
+        customImg.src = src;
+        customImg.classList.remove('hidden');
+        fallbackSvg.classList.add('hidden');
+        if (src !== DEFAULT_LEASH_IMG_URL) {
+          resetImgBtn?.classList.remove('hidden');
+        } else {
+          resetImgBtn?.classList.add('hidden');
+        }
+        if (rawLoadedImage) openCropBtn?.classList.remove('hidden');
+        if (saveToStorage) {
+          try { localStorage.setItem(LEASH_STORAGE_KEY, src); } catch (err) {}
+        }
+      }
+
+      function resetProductImage() {
+        rawLoadedImage = null;
+        openCropBtn?.classList.add('hidden');
+        resetImgBtn?.classList.add('hidden');
+        if (customImg) {
+          customImg.src = DEFAULT_LEASH_IMG_URL;
+          customImg.classList.remove('hidden');
+        }
+        fallbackSvg?.classList.add('hidden');
+        try { localStorage.removeItem(LEASH_STORAGE_KEY); } catch (err) {}
+        showToast('Officielt billede af hundesnor gendannet');
+      }
+
+      function applyBundleImageSrc(src, saveToStorage) {
+        if (!bundleCustomImg || !bundleFallbackSvg) return;
+        bundleCustomImg.src = src;
+        bundleCustomImg.classList.remove('hidden');
+        bundleFallbackSvg.classList.add('hidden');
+        if (src !== DEFAULT_BUNDLE_IMG_URL) {
+          bundleResetImgBtn?.classList.remove('hidden');
+        } else {
+          bundleResetImgBtn?.classList.add('hidden');
+        }
+        if (rawBundleImage) bundleOpenCropBtn?.classList.remove('hidden');
+        if (saveToStorage) {
+          try { localStorage.setItem(BUNDLE_STORAGE_KEY, src); } catch (err) {}
+        }
+      }
+
+      function resetBundleImage() {
+        rawBundleImage = null;
+        bundleOpenCropBtn?.classList.add('hidden');
+        bundleResetImgBtn?.classList.add('hidden');
+        if (bundleCustomImg) {
+          bundleCustomImg.src = DEFAULT_BUNDLE_IMG_URL;
+          bundleCustomImg.classList.remove('hidden');
+        }
+        bundleFallbackSvg?.classList.add('hidden');
+        try { localStorage.removeItem(BUNDLE_STORAGE_KEY); } catch (err) {}
+        showToast('Officielt billede af hundesele gendannet');
+      }
+
+      function handleImageFile(file, target) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            if (target === 'bundle') {
+              rawBundleImage = img;
+              applyBundleImageSrc(ev.target.result, true);
+              showToast('Billede af hundesele indsat');
+            } else {
+              rawLoadedImage = img;
+              applyProductImageSrc(ev.target.result, true);
+              showToast('Billede af hundesnor indsat');
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Event listeners til hundesnor-billede
+      uploadBtn?.addEventListener('click', () => fileInput?.click());
+      fileInput?.addEventListener('change', (e) => {
+        if (e.target.files?.[0]) handleImageFile(e.target.files[0], 'leash');
+      });
+      resetImgBtn?.addEventListener('click', resetProductImage);
+      toggleUrlBtn?.addEventListener('click', () => {
+        urlBar?.classList.toggle('hidden');
+        urlInput?.focus();
+      });
+      applyUrlBtn?.addEventListener('click', () => {
+        const val = urlInput?.value.trim();
+        if (!val) return;
+        applyProductImageSrc(val, true);
+        urlBar?.classList.add('hidden');
+        showToast('Billed-URL til hundesnor opdateret');
+      });
+      photoContainer?.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        photoContainer.classList.add('drop-active');
+      });
+      photoContainer?.addEventListener('dragleave', () => photoContainer.classList.remove('drop-active'));
+      photoContainer?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        photoContainer.classList.remove('drop-active');
+        if (e.dataTransfer?.files?.[0]) handleImageFile(e.dataTransfer.files[0], 'leash');
+      });
+
+      // Event listeners til hundesele-billede
+      bundleUploadBtn?.addEventListener('click', () => bundleFileInput?.click());
+      bundleFileInput?.addEventListener('change', (e) => {
+        if (e.target.files?.[0]) handleImageFile(e.target.files[0], 'bundle');
+      });
+      bundleResetImgBtn?.addEventListener('click', resetBundleImage);
+      bundleToggleUrlBtn?.addEventListener('click', () => {
+        bundleUrlBar?.classList.toggle('hidden');
+        bundleUrlInput?.focus();
+      });
+      bundleApplyUrlBtn?.addEventListener('click', () => {
+        const val = bundleUrlInput?.value.trim();
+        if (!val) return;
+        applyBundleImageSrc(val, true);
+        bundleUrlBar?.classList.add('hidden');
+        showToast('Billed-URL til hundesele opdateret');
+      });
+      bundlePhotoContainer?.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        bundlePhotoContainer.classList.add('drop-active');
+      });
+      bundlePhotoContainer?.addEventListener('dragleave', () => bundlePhotoContainer.classList.remove('drop-active'));
+      bundlePhotoContainer?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        bundlePhotoContainer.classList.remove('drop-active');
+        if (e.dataTransfer?.files?.[0]) handleImageFile(e.dataTransfer.files[0], 'bundle');
+      });
+
+      // Indsæt fra udklipsholder (Ctrl+V) til hundesnor
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.startsWith('image/')) {
+            handleImageFile(items[i].getAsFile(), 'leash');
+            break;
+          }
+        }
+      });
+
+      // =========================================================
+      // BESKÆRINGSMODAL LOGIK
+      // =========================================================
+      const cropModal = document.getElementById('crop-modal');
+      const cropCanvas = document.getElementById('crop-canvas');
+      const closeCropModalBtn = document.getElementById('close-crop-modal-btn');
+      const cancelCropBtn = document.getElementById('cancel-crop-btn');
+      const confirmCropBtn = document.getElementById('confirm-crop-btn');
+      let cropRect = null;
+      let isDraggingCrop = false;
+      let cropStartX = 0;
+      let cropStartY = 0;
+
+      function drawCropCanvas() {
+        const img = activeCropTarget === 'bundle' ? rawBundleImage : rawLoadedImage;
+        if (!cropCanvas || !img) return;
+        const ctx = cropCanvas.getContext('2d');
+        ctx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+        ctx.drawImage(img, 0, 0, cropCanvas.width, cropCanvas.height);
+
+        if (cropRect) {
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+          ctx.clip();
+          ctx.drawImage(img, 0, 0, cropCanvas.width, cropCanvas.height);
+          ctx.restore();
+          ctx.strokeStyle = '#228B54';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+        }
+      }
+
+      function openCropModalFor(target) {
+        activeCropTarget = target;
+        const img = target === 'bundle' ? rawBundleImage : rawLoadedImage;
+        if (!img || !cropCanvas) return;
+        const maxW = 580;
+        const maxH = 380;
+        const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+        cropCanvas.width = Math.round(img.width * scale);
+        cropCanvas.height = Math.round(img.height * scale);
+        cropRect = null;
+        drawCropCanvas();
+        cropModal?.classList.remove('hidden');
+      }
+
+      openCropBtn?.addEventListener('click', () => openCropModalFor('leash'));
+      bundleOpenCropBtn?.addEventListener('click', () => openCropModalFor('bundle'));
+      closeCropModalBtn?.addEventListener('click', () => cropModal?.classList.add('hidden'));
+      cancelCropBtn?.addEventListener('click', () => cropModal?.classList.add('hidden'));
+
+      cropCanvas?.addEventListener('mousedown', (e) => {
+        const rect = cropCanvas.getBoundingClientRect();
+        const scaleX = cropCanvas.width / rect.width;
+        const scaleY = cropCanvas.height / rect.height;
+        cropStartX = (e.clientX - rect.left) * scaleX;
+        cropStartY = (e.clientY - rect.top) * scaleY;
+        isDraggingCrop = true;
+      });
+
+      cropCanvas?.addEventListener('mousemove', (e) => {
+        if (!isDraggingCrop) return;
+        const rect = cropCanvas.getBoundingClientRect();
+        const scaleX = cropCanvas.width / rect.width;
+        const scaleY = cropCanvas.height / rect.height;
+        const curX = (e.clientX - rect.left) * scaleX;
+        const curY = (e.clientY - rect.top) * scaleY;
+        cropRect = {
+          x: Math.min(cropStartX, curX),
+          y: Math.min(cropStartY, curY),
+          w: Math.abs(curX - cropStartX),
+          h: Math.abs(curY - cropStartY)
+        };
+        drawCropCanvas();
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDraggingCrop = false;
+      });
+
+      confirmCropBtn?.addEventListener('click', () => {
+        const img = activeCropTarget === 'bundle' ? rawBundleImage : rawLoadedImage;
+        if (!img || !cropCanvas || !cropRect || cropRect.w < 10 || cropRect.h < 10) {
+          cropModal?.classList.add('hidden');
+          return;
+        }
+        const sx = (cropRect.x / cropCanvas.width) * img.width;
+        const sy = (cropRect.y / cropCanvas.height) * img.height;
+        const sw = (cropRect.w / cropCanvas.width) * img.width;
+        const sh = (cropRect.h / cropCanvas.height) * img.height;
+
+        const out = document.createElement('canvas');
+        out.width = Math.round(sw);
+        out.height = Math.round(sh);
+        out.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, out.width, out.height);
+        const dataUrl = out.toDataURL('image/png');
+
+        if (activeCropTarget === 'bundle') {
+          applyBundleImageSrc(dataUrl, true);
+        } else {
+          applyProductImageSrc(dataUrl, true);
+        }
+        cropModal?.classList.add('hidden');
+        showToast('Beskæring anvendt');
+      });
+
+      // Hent evt. gemte brugerbilleder fra localStorage
+      try {
+        const savedLeash = localStorage.getItem(LEASH_STORAGE_KEY);
+        if (savedLeash) applyProductImageSrc(savedLeash, false);
+        const savedBundle = localStorage.getItem(BUNDLE_STORAGE_KEY);
+        if (savedBundle) applyBundleImageSrc(savedBundle, false);
+      } catch (err) {}
+
+      // Initialiser UI
+      renderBundleSwatches();
+      updateBundleUI();
+      setPageMode('bundle');
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
